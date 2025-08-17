@@ -8,6 +8,8 @@ import org.springframework.amqp.rabbit.annotation.QueueBinding;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.stereotype.Component;
 
+import java.util.Map;
+
 @Slf4j
 @Component
 public class SpringRabbitListener {
@@ -64,5 +66,10 @@ public class SpringRabbitListener {
     @RabbitListener(queues = "topic.queue2")
     public void listenTopicQueueMessageTwo(String msg) throws InterruptedException {
         log.info("消费者2监听到 topic.queue2 的消息是：{}", msg);
+    }
+
+    @RabbitListener(queues = "object.queue")
+    public void listenObjectMessage(Map<String, Object> msg) {
+        log.info("消费者接收到object.queue的消息是：{}", msg);
     }
 }
